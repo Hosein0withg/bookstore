@@ -78,4 +78,10 @@ public class BookService {
                 book.getStock()
         );
     }
+
+    public BookResponse getBookByIsbn(String isbn) {
+        Book book = bookRepository.findByIsbn(isbn)
+                .orElseThrow(() -> new BookNotFoundException("Book not found with ISBN: " + isbn));
+        return mapToResponse(book);
+    }
 }
