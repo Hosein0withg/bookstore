@@ -33,11 +33,9 @@ public class BookService {
                 bookRequest.name(),
                 bookRequest.isbn(),
                 bookRequest.price(),
-                bookRequest.stock()
-        );
+                bookRequest.stock());
 
-        Book savedBook = bookRepository.save(book);
-        return mapToResponse(savedBook);
+        return mapToResponse(bookRepository.save(book));
     }
 
     @Transactional
@@ -61,6 +59,7 @@ public class BookService {
         return mapToResponse(bookRepository.save(book));
     }
 
+    @Transactional(readOnly = true)
     @Cacheable(value = "books", key = "#name.toLowerCase()")
     public List<BookResponse> getBooksByName(String name) {
         return bookRepository.findByNameContainingIgnoreCase(name)
@@ -75,10 +74,11 @@ public class BookService {
                 book.getName(),
                 book.getIsbn(),
                 book.getPrice(),
-                book.getStock()
-        );
+                book.getStock());
     }
 
+    @Transactional(readOnly = true)
+    @Cacheable(value = "books", key = "'isbn:' + #isbn")
     public BookResponse getBookByIsbn(String isbn) {
         Book book = bookRepository.findByIsbn(isbn)
                 .orElseThrow(() -> new BookNotFoundException("Book not found with ISBN: " + isbn));

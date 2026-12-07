@@ -4,7 +4,6 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-
 import com.hosein.bookstore.dto.BookRequest;
 import com.hosein.bookstore.dto.BookResponse;
 import com.hosein.bookstore.service.BookService;
@@ -13,7 +12,7 @@ import jakarta.validation.Valid;
 import java.util.List;
 
 @RestController
-@RequestMapping("api/books/")
+@RequestMapping("/api/books")
 public class BookController {
     private final BookService bookService;
 
@@ -33,14 +32,14 @@ public class BookController {
         return ResponseEntity.status(HttpStatus.OK).body(bookResponse);
     }
 
-    @GetMapping("isbn/{isbn}")
-    public ResponseEntity<BookResponse> getBookById(@PathVariable String isbn) {
+    @GetMapping("/isbn/{isbn}")
+    public ResponseEntity<BookResponse> getBookByIsbn(@PathVariable String isbn) {
         BookResponse bookResponse = bookService.getBookByIsbn(isbn);
         return ResponseEntity.status(HttpStatus.OK).body(bookResponse);
     }
 
-    @GetMapping("name/{name}")
-    public ResponseEntity<List<BookResponse>> getBooksByName(@PathVariable String name) {
+    @GetMapping("/name/{name}")
+    public ResponseEntity<List<BookResponse>> getBooksByName(@RequestParam String name) {
         List<BookResponse> bookResponses = bookService.getBooksByName(name);
         return ResponseEntity.status(HttpStatus.OK).body(bookResponses);
     }
